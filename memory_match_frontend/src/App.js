@@ -1,47 +1,33 @@
-import React, { useState, useEffect } from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import GameBoard from './components/GameBoard';
 
 // PUBLIC_INTERFACE
+/**
+ * Main App component for Memory Match Game
+ * Provides the layout structure with header, game board, and footer
+ */
 function App() {
-  const [theme, setTheme] = useState('light');
-
-  // Effect to apply theme to document element
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
-
-  // PUBLIC_INTERFACE
-  const toggleTheme = () => {
-    setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
-  };
-
   return (
-    <div className="App">
-      <header className="App-header">
-        <button 
-          className="theme-toggle" 
-          onClick={toggleTheme}
-          aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-        >
-          {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
-        </button>
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <p>
-          Current theme: <strong>{theme}</strong>
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <div className="container">
+      <header className="header" role="banner">
+        <div className="brand" aria-label="Memory Match Game">
+          <div className="brand-badge" aria-hidden="true">
+            <span>🧠</span>
+          </div>
+          <div>
+            <div className="brand-title">Memory Match</div>
+            <div className="brand-subtitle">Ocean Professional</div>
+          </div>
+        </div>
       </header>
+      <main>
+        <div className="board-wrap">
+          <GameBoard />
+        </div>
+      </main>
+      <footer className="footer">
+        Made with ❤️ • Flip cards to find all pairs
+      </footer>
     </div>
   );
 }
